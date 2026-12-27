@@ -17,3 +17,6 @@ Additional variables that were not included in this analysis can possibly be inc
 
 Certain qualitative research methods in which the researcher immerses themselves to gain the perspective of the participants can be used, including ethnographic methods and unstructured interviews, as these can be effective ways to imagine yourself in the participants’ shoes and gain valuable insights on the associations quantified in the analysis.
 
+## The file detailing the full comprehensive scope and results of the study is in the "Data Analysis Paper Results" PDF file. 
+
+
