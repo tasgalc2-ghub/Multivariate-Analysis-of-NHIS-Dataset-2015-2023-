@@ -1,0 +1,94 @@
+---
+title: "Data Analysis Paper Part 1 - Table 1 & 2"
+output: html_document
+---
+```{r}
+#------------------------------#
+#------------------------------#
+#FOR USE WITH A CONTINUOS OUTCOME
+#------------------------------#
+#------------------------------#
+library(tidyverse)
+nhis_data<-readRDS("C:/Users/17322/Downloads/BioStats NHIS Data(Updated 2024-09-02) (1).rds")
+```
+
+#Identify variables needed for analysis
+Identifying dependent variable & independent variable which comprise the association of interest.
+Identifying additional independent variables, as well as Age, Sex, Race, & Year, which may all be potential confounds.
+```{r}
+names(nhis_data)
+```
+
+#Filter Dataset
+Only keeping those cases where the primary IV & the DV are not missing.
+```{r}
+nhis_data2<-nhis_data%>%filter(!is.na(MentalHealth_MentalIllnessK6_C), !is.na(Behav_CigsPerDay_N))
+```
+
+#Table 1
+This table presents a summary of the sample that will be analyzed.
+```{r}
+table1<-nhis_data2%>%
+  select(MentalHealth_MentalIllnessK6_C,
+         Behav_CigsPerDay_N,
+         Demo_marital_C,
+         Demo_sex_C,
+         Demo_agerange_C,
+         Demo_Race,
+         year)%>%
+  gather(variable,value)%>%
+  group_by(variable,value)%>%
+  summarize(n=n())%>%
+  filter(!is.na(value))%>%
+  group_by(variable)%>%
+  mutate(percent=round(n/sum(n)*100,1))
+
+#Export Table 1
+write_csv(table1, "C:/Users/17322/OneDrive/Desktop/Output/Table1.csv")
+
+```
+
+
+
+#Table 2 - For Continuous Outcomes
+This table presents the outcome for each subgroup of respondents
+```{r}
+table2<-nhis_data2%>%
+  select(table1$variable)%>%
+  gather(variable,value,-Behav_CigsPerDay_N)%>%
+  filter(!is.na(value))%>%
+  group_by(variable,value)%>%
+  summarize(mean(Behav_CigsPerDay_N))
+
+
+#ANOVA Results for inclusion in Table 2
+aov_1<-aov(nhis_data2$Behav_CigsPerDay_N ~ nhis_data2$MentalHealth_MentalIllnessK6_C)
+aov_2<-aov(nhis_data2$Behav_CigsPerDay_N ~ nhis_data2$Demo_marital_C)
+aov_3<-aov(nhis_data2$Behav_CigsPerDay_N ~ nhis_data2$Demo_sex_C)
+aov_4<-aov(nhis_data2$Behav_CigsPerDay_N ~ nhis_data2$Demo_agerange_C)
+aov_5<-aov(nhis_data2$Behav_CigsPerDay_N ~ nhis_data2$Demo_Race)
+aov_6<-aov(nhis_data2$Behav_CigsPerDay_N ~ nhis_data2$year)
+
+
+summary(aov_1) #Anova Results
+TukeyHSD(aov_1) #Post Hoc Results for Group Comparison
+
+summary(aov_2) #Anova Results
+TukeyHSD(aov_2) #Post Hoc Results for Group Comparison
+
+summary(aov_3) #Anova Results
+TukeyHSD(aov_3) #Post Hoc Results for Group Comparison
+
+summary(aov_4) #Anova Results
+TukeyHSD(aov_4) #Post Hoc Results for Group Comparison
+
+summary(aov_5) #Anova Results
+TukeyHSD(aov_5) #Post Hoc Results for Group Comparison
+
+summary(aov_6) #Anova Results
+cor(nhis_data2$year, nhis_data2$Behav_CigsPerDay_N)
+
+
+#Export Table 2
+write_csv(table2, "C:/Users/17322/OneDrive/Desktop/Output/Table2.csv")
+

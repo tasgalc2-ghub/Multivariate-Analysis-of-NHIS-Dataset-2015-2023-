@@ -1,0 +1,60 @@
+---
+title: "Data Analysis Paper Part 2 - Multiple Linear Regression"
+output: html_document
+---
+
+```{r}
+library(tidyverse)
+options(scipen=999)
+
+#Import Data
+nhis_data<-read_rds("C:/Users/17322/Downloads/BioStats NHIS Data(Updated 2024-09-02) (1).rds")
+
+#Variable Names
+names(nhis_data)
+
+#Filter Out Missing IV & DV Cases
+nhis_data_filtered<-nhis_data%>%
+  filter(!is.na(Behav_CigsPerDay_N), !is.na(MentalHealth_MentalIllnessK6_C))
+
+
+#~~~~~~~~~~~~~~~~~~~~~~~#
+#For Continuous Outcomes#
+#~~~~~~~~~~~~~~~~~~~~~~~#
+
+#Bivariate Association - Linear Regression
+linear_model_1<-lm(Behav_CigsPerDay_N ~ MentalHealth_MentalIllnessK6_C,data=nhis_data_filtered)
+summary(linear_model_1) 
+
+#Multivariate Association - Multiple Linear Regression
+linear_model_multi<-lm(Behav_CigsPerDay_N ~ MentalHealth_MentalIllnessK6_C + Demo_sex_C + Demo_Race + Demo_agerange_C + year + Demo_marital_C , data=nhis_data_filtered)
+summary(linear_model_multi) 
+
+
+
+```{r}
+library(tidyverse)
+options(scipen=999)
+
+#Import Data
+nhis_data<-read_rds("/Users/brett/Library/Mobile Documents/com~apple~CloudDocs/All Files/Employers/Rutgers SPH/PHCO0504/Data/2019/BioStats NHIS Data(Updated 2023-01-14).rds")
+
+#Variable Names
+names(nhis_data)
+
+#Filter Out Missing IV & DV Cases
+nhis_data_filtered<-nhis_data%>%
+  filter(!is.na(Behav_HrsSleep_C), !is.na(Health_EverHaveHeartAttack_B))
+
+
+#~~~~~~~~~~~~~~~~~~~~~~~#
+#For Continuous Outcomes#
+#~~~~~~~~~~~~~~~~~~~~~~~#
+
+#Bivariate Association - Linear Regression
+linear_model_1<-lm(MentalHealth_MentalIllnessK6_N ~ Behav_HrsSleep_C,data=nhis_data_filtered)
+summary(linear_model_1) 
+
+#Multivariate Association - Multiple Linear Regression
+linear_model_multi<-lm(MentalHealth_MentalIllnessK6_N ~ Behav_HrsSleep_C + Health_BMI_C + Demo_age_N + Demo_sex_C + Demo_Race + year,data=nhis_data_filtered)
+summary(linear_model_multi) 
