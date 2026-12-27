@@ -4,10 +4,10 @@ This is a project from a class I took, Introduction to Biostatistics, where I an
 ## Research Question: 
 Does the number of cigarettes smoked per day (Behav_CigsPerDay_N, DV) increase with the K6 score for psychological distress (MentalHealth_MentalIllnessK6_C, IV)?
 
-## - Independent Variables Analyzed: 
+## Independent Variables Analyzed: 
 Core demographic variables of Gender (Demo_sex_C, binary), Race (Demo_Race, categorical), Age (Demo_agerange_C, categorical), and Year of Response (year, continuous), with two additional independent variables: the categorization of the continuous K6 score according to the established thresholds of moderate or severe mental distress (MentalHealth_MentalIllnessK6_C, categorical), which was the primary independent variable of relevance to the research question, and the potential confounding variable of marital status (Demo_marital_C, categorical).
 
-## - Dependent Variable Analyzed: 
+## Dependent Variable Analyzed: 
 Number of cigarettes smoked per day (Behav_CigsPerDay_N, continuous).
 
 ## Conclusion & Limitations:
