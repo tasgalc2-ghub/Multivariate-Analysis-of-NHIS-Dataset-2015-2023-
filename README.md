@@ -1,11 +1,14 @@
 # Multivariate-Analysis-of-NHIS-Dataset-2015-2023-
 This is a project from a class I took, Introduction to Biostatistics, where I analyzed the NHIS dataset, a cross-sectional survey conducted by the U.S. Census Bureau. I produced descriptive statistics, analyzed statistical significance of bivariate associations, and performed multiple linear regression to answer the overall research question.
 
-## Research Question: Does the number of cigarettes smoked per day (Behav_CigsPerDay_N, DV) increase with the K6 score for psychological distress (MentalHealth_MentalIllnessK6_C, IV)?
+## Research Question: 
+Does the number of cigarettes smoked per day (Behav_CigsPerDay_N, DV) increase with the K6 score for psychological distress (MentalHealth_MentalIllnessK6_C, IV)?
 
-## - Independent Variables Analyzed: Core demographic variables of Gender (Demo_sex_C, binary), Race (Demo_Race, categorical), Age (Demo_agerange_C, categorical), and Year of Response (year, continuous), with two additional independent variables: the categorization of the continuous K6 score according to the established thresholds of moderate or severe mental distress (MentalHealth_MentalIllnessK6_C, categorical), which was the primary independent variable of relevance to the research question, and the potential confounding variable of marital status (Demo_marital_C, categorical).
+## - Independent Variables Analyzed: 
+Core demographic variables of Gender (Demo_sex_C, binary), Race (Demo_Race, categorical), Age (Demo_agerange_C, categorical), and Year of Response (year, continuous), with two additional independent variables: the categorization of the continuous K6 score according to the established thresholds of moderate or severe mental distress (MentalHealth_MentalIllnessK6_C, categorical), which was the primary independent variable of relevance to the research question, and the potential confounding variable of marital status (Demo_marital_C, categorical).
 
-## - Dependent Variable Analyzed: number of cigarettes smoked per day (Behav_CigsPerDay_N, continuous).
+## - Dependent Variable Analyzed: 
+Number of cigarettes smoked per day (Behav_CigsPerDay_N, continuous).
 
 ## Conclusion & Limitations:
 To answer my research question, the number of cigarettes smoked per day does increase with the K6 score for psychological distress, as all of the categories and two-category groups in MentalHealth_MentalIllnessK6_C show statistically significant results. For the other variables, most of the categories and the two-category groups in those variables were also statistically significant. These results also indicate clinical significance, as the NHIS data comprises thousands of participants and multiple statistically significant biomarkers (independent variables) being assessed. This makes it a meaningful public health issue to be addressed because there is statistical and clinical significance between the independent variables and how many cigarettes a participant smokes per day.
